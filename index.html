@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kigonsera High School</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* TOP BAR */
+.topbar {
+    background: #a17e1c;
+    color: rgb(0, 0, 0);
+    padding: 10px 6%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+
+/* HEADER */
+header {
+    background: rgb(211, 219, 204);
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.067);
+}
+
+.school-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.school-brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.school-brand h2 {
+    color: #040706;
+    font-size: 23px;
+}
+
+.school-brand p {
+    font-size: 13px;
+    color: #777;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #222;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #07834e;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 28px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 480px;
+    background:
+    linear-gradient(#003b29a8, #003b29b8),
+    url("images/school.jpg") center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #c27b1f;
+    color: #111;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    color: #075c3d;
+    font-size: 30px;
+}
+
+.section-title p {
+    color: #777;
+}
+
+/* ABOUT */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.about h2 {
+    color: #075c3d;
+    margin-bottom: 15px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: rgb(236, 224, 224);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #0001;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #a77427;
+    margin-bottom: 12px;
+}
+
+/* ADMISSIONS */
+.admissions {
+    background: #e8f3ed;
+    text-align: center;
+}
+
+.admissions h2 {
+    color: #0a0908;
+    margin-bottom: 15px;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* CONTACT */
+.contact {
+    background: #fff;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.contact-info {
+    background: #bda332;
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.contact-info h3 {
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    margin-bottom: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.contact-form button {
+    background: #cc8330;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* FOOTER */
+footer {
+    background: #ce8f31;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer a {
+    color: #f4b400;
+    text-decoration: none;
+}
+
+/* MOBILE */
+@media(max-width: 850px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 115px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        z-index: 100;
+        box-shadow: 0 5px 10px #0002;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+@media(max-width: 550px) {
+    .cards,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .school-brand h2 {
+        font-size: 17px;
+    }
+
+    .topbar {
+        justify-content: center;
+        gap: 5px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <span>Phone: +255 755 685 878</span>
+    <span>P.O. Box 143, Songea, Ruvuma.</span>
+</div>
+
+<!-- HEADER -->
+<header>
+
+    <div class="school-brand">
+        <img src="2yr/logo.png" alt="School Logo">
+
+        <div>
+            <h2>KIGONSERA HIGH SCHOOL</h2>
+            <p>Education for Liberation</p>
+        </div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <nav id="navigation">
+        <a href="#home" onclick="closeMenu()">Nyumbani</a>
+        <a href="#about" onclick="closeMenu()">Kuhusu Sisi</a>
+        <a href="#academics" onclick="closeMenu()">Masomo</a>
+        <a href="#admissions" onclick="closeMenu()">Kujiunga</a>
+        <a href="#gallery" onclick="closeMenu()">Picha</a>
+        <a href="#contact" onclick="closeMenu()">Mawasiliano</a>
+    </nav>
+
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Karibu Kigonsera High School</h1>
+
+        <p>
+            Tunatoa elimu bora kwa maendeleo ya mwanafunzi,
+            jamii na taifa.
+        </p>
+
+        <a href="#about" class="btn">Kuhusu Shule</a>
+
+        <a href="#admissions" class="btn">
+            Kujiunga na Shule
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="section-title">
+        <h2>Kuhusu Shule Yetu</h2>
+        <p>Karibu ujifunze zaidi kuhusu Kigonsera High School</p>
+    </div>
+
+    <div class="about">
+
+        <img src="2yr/scenery.jpg" alt="Kigonsera High School">
+
+        <div>
+
+            <h2>Historia ya Shule</h2>
+
+            <p>
+                Kigonsera High School ni shule iliyopo
+                Songea, Mkoa wa Ruvuma, Tanzania.
+                Shule inalenga kutoa elimu bora na kukuza
+                vipaji vya wanafunzi.
+            </p>
+
+            <br>
+
+            <p>
+                Tunahimiza nidhamu, bidii, uwajibikaji,
+                ushirikiano na maendeleo ya kitaaluma.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics" style="background:#da5a0f">
+
+    <div class="section-title">
+        <h2>Masomo na Matokeo</h2>
+        <p>Elimu ni ukombozi</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Sayansi</h3>
+            <p>
+                Biology, Chemistry, Physics na Mathematics.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Sanaa</h3>
+            <p>
+                History, Geography, Kiswahili na English.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Masomo ya Biashara</h3>
+            <p>
+                Commerce, Bookkeeping na masomo mengine
+                yanayotolewa na shule.
+            </p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:30px">
+        <a href="#contact" class="btn">
+            Uliza kuhusu matokeo
+        </a>
+    </div>
+
+</section>
+
+<!-- ADMISSIONS -->
+<section class="admissions" id="admissions">
+
+    <h2>Kujiunga na Shule</h2>
+
+    <p>
+        Ungependa kujiunga na Kigonsera High School?
+        Wasiliana na uongozi wa shule kwa maelezo
+        kuhusu taratibu na vigezo vya udahili.
+    </p>
+
+    <br>
+
+    <a href="#contact" class="btn">
+        Wasiliana Nasi
+    </a>
+
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+
+    <div class="section-title">
+        <h2>Picha za Shule</h2>
+        <p>Karibu kuona maisha ya shule yetu</p>
+    </div>
+
+    <div class="gallery">
+
+        <img src="2yr/maabara.jpg" alt="Maabara ya Sayansi">
+
+        <img src="2yr/mabweni.jpg" alt="Bweni la Nyerere">
+
+        <img src="2yr/madarasa.jpg" alt="Madarasa ya shule">
+
+        <img src="2yr/mabweni2.jpg" alt="Mabweni ya wanafunzi">
+
+        <img src="2yr/scenery.jpg" alt="Mandhari ya shule">
+
+        <img src="2yr/walimu.jpg" alt="Waalimu">
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Mawasiliano</h2>
+        <p>Tunafurahi kusikia kutoka kwako</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+
+            <h3>Wasiliana na nasi</h3>
+
+            <p>📍 Songea, Ruvuma, Tanzania</p>
+
+            <p>📞 +255 755 685 878</p>
+
+            <p>📮 P.O. Box 143, Songea</p>
+
+            <p>🏫 Kigonsera High School</p>
+
+        </div>
+
+        <form class="contact-form" onsubmit="sendMessage(event)">
+
+            <input type="text"
+                   id="name"
+                   placeholder="Jina lako"
+                   required>
+
+            <input type="email"
+                   id="email"
+                   placeholder="Barua pepe"
+                   required>
+
+            <textarea id="message"
+                      rows="6"
+                      placeholder="Andika ujumbe wako..."
+                      required></textarea>
+
+            <button type="submit">
+                Tuma Ujumbe
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <link href="https://www.facebook.com/kigonsera" target="_blank">Facebook</a> 
+    <link href="https://www.x.com/kigonsera" target="_blank">X</a>
+
+    <h3>KIGONSERA HIGH SCHOOL</h3>
+
+    <p>
+        Education is liberation.
+    </p>
+
+    <p>
+        &copy; <span id="year"></span>
+        Kigonsera High School.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+
+// MOBILE MENU
+
+function toggleMenu() {
+
+    document
+        .getElementById("navigation")
+        .classList.toggle("active");
+
+}
+
+function closeMenu() {
+
+    document
+        .getElementById("navigation")
+        .classList.remove("active");
+
+}
+
+// AUTOMATIC YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// CONTACT FORM
+
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const message =
+        document.getElementById("message").value;
+
+    const subject = encodeURIComponent(
+        "Website enquiry from " + name
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nMessage: " + message
+    );
+
+    window.location.href =
+        "mailto:school@example.com?subject=" +
+        subject + "&body=" + body;
+
+}
+
+</script>
+
+</body>
+</html>
